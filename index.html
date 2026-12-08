@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NURSI CONSULTANCY | ISO Consultancy & Training Malaysia</title>
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET
+       ========================================================================== */
+    :root {
+      --primary-navy: #08306b;
+      --primary-blue: #1d4ed8;
+      --primary-blue-hover: #1e40af;
+      --accent-cyan: #119cb8;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    /* ==========================================================================
+       2. BUTTONS & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      border-radius: var(--radius-md);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-sm {
+      padding: 0.625rem 1.125rem;
+      font-size: 0.875rem;
+    }
+
+    .btn-lg {
+      padding: 1rem 2rem;
+      font-size: 1.0625rem;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-dark {
+      background-color: var(--slate-900);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-dark:hover {
+      background-color: var(--slate-800);
+      transform: translateY(-1px);
+    }
+
+    .btn-blue {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-blue:hover {
+      background-color: var(--primary-blue-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-emerald:hover {
+      background-color: var(--emerald-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: #1e3a8a;
+    }
+    .btn-white:hover {
+      background-color: #eff6ff;
+    }
+
+    .btn-outline-dark {
+      border: 2px solid var(--slate-900);
+      color: var(--slate-900);
+      background: transparent;
+    }
+    .btn-outline-dark:hover {
+      background-color: var(--slate-900);
+      color: var(--white);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      background-color: #dbeafe;
+      color: #1e40af;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION (TOP-LEFT LOGO)
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-100);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 5rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      height: 3.5rem;
+      width: auto;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .brand-link:hover .brand-logo {
+      transform: scale(1.04);
+    }
+
+    .brand-text {
+      display: none;
+      flex-direction: column;
+      border-left: 1px solid var(--slate-200);
+      padding-left: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .brand-text {
+        display: flex;
+      }
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-reg {
+      font-size: 0.6875rem;
+      color: var(--primary-blue);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.25rem;
+    }
+
+    .nav-menu {
+      display: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    @media (min-width: 860px) {
+      .nav-menu {
+        display: flex;
+      }
+    }
+
+    .nav-btn {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      transition: color 0.2s;
+      padding: 0.25rem 0;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 860px) {
+      .nav-actions {
+        display: flex;
+      }
+    }
+
+    .mobile-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      color: var(--slate-700);
+    }
+
+    @media (min-width: 860px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 1rem 1.25rem 1.5rem;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer .nav-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 0.75rem;
+      border-radius: 0.5rem;
+    }
+
+    .mobile-drawer .nav-btn:hover {
+      background-color: var(--slate-50);
+    }
+
+    .mobile-drawer-actions {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       4. PAGE ROUTING VIEWS
+       ========================================================================== */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       5. HERO SECTION
+       ========================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--slate-50);
+      padding: 4rem 0 5.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 6rem 0 7.5rem;
+      }
+    }
+
+    .hero-blob {
+      position: absolute;
+      top: -5rem;
+      right: -5rem;
+      width: 50%;
+      height: 100%;
+      background-color: #eff6ff;
+      opacity: 0.7;
+      border-radius: 9999px;
+      filter: blur(64px);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hero-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      line-height: 1.15;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 3.15rem;
+      }
+    }
+
+    .hero-title span {
+      color: var(--primary-blue);
+    }
+
+    .hero-lead {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--slate-600);
+      margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-btns {
+        flex-direction: row;
+      }
+    }
+
+    .hero-features {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+
+    .hero-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-image-wrap {
+        display: block;
+      }
+    }
+
+    .hero-img {
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      border: 8px solid var(--white);
+    }
+
+    .hero-floating-card {
+      position: absolute;
+      bottom: -2rem;
+      left: -2rem;
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--slate-100);
+      max-width: 260px;
+    }
+
+    /* ==========================================================================
+       6. SECTIONS, GRIDS & CARDS
+       ========================================================================== */
+    .section {
+      padding: 5rem 0;
+    }
+
+    .bg-white { background-color: var(--white); }
+    .bg-slate { background-color: var(--slate-50); }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--slate-600);
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+
+    .page-banner {
+      background-color: var(--slate-50);
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--slate-100);
+      text-align: center;
+    }
+
+    .page-banner h1 {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.75rem;
+    }
+
+    .page-banner p {
+      color: var(--slate-600);
+      font-size: 1.1rem;
+      max-width: 42rem;
+      margin: 0 auto;
+    }
+
+    /* Industry Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .industry-card {
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-100);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .industry-card:hover {
+      border-color: #bfdbfe;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .icon-box {
+      width: 3.5rem;
+      height: 3.5rem;
+      background-color: var(--white);
+      box-shadow: var(--shadow-md);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-blue);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Core ISO Standards 5-Card Grid */
+    .standards-top {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .standards-top {
+        flex-direction: row;
+        align-items: flex-end;
+      }
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .standards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .standards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1280px) {
+      .standards-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .standard-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .standard-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+    }
+
+    .standard-card svg {
+      color: var(--primary-blue);
+      margin-bottom: 1rem;
+    }
+
+    .standard-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .standard-card p {
+      font-size: 0.875rem;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    /* Flexible Banner */
+    .promo-banner {
+      margin-top: 3rem;
+      background-color: #1e3a8a;
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+      box-shadow: var(--shadow-xl);
+    }
+
+    @media (min-width: 1024px) {
+      .promo-banner {
+        flex-direction: row;
+        align-items: center;
+        padding: 2.5rem 3rem;
+      }
+    }
+
+    .promo-tag {
+      background-color: #1e40af;
+      color: #bfdbfe;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      margin-bottom: 0.75rem;
+    }
+
+    .promo-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .promo-actions {
+        flex-direction: row;
+      }
+    }
+
+    /* CTA Dark Box */
+    .cta-box {
+      background-color: var(--slate-900);
+      border-radius: var(--radius-xl);
+      padding: 3rem 1.75rem;
+      text-align: center;
+      color: var(--white);
+      box-shadow: var(--shadow-xl);
+    }
+
+    @media (min-width: 768px) {
+      .cta-box {
+        padding: 4rem 3rem;
+      }
+    }
+
+    .cta-box h2 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .cta-box p {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      max-width: 40rem;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .cta-buttons {
+        flex-direction: row;
+      }
+    }
+
+    /* Two Column Layouts (About, Services, Contact) */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .stat-item {
+      border-left: 4px solid var(--primary-blue);
+      padding: 0.5rem 0 0.5rem 1rem;
+    }
+
+    .stat-item.emerald {
+      border-left-color: var(--emerald);
+    }
+
+    .service-panel {
+      background-color: var(--slate-50);
+      padding: 2.25rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--slate-100);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .service-panel.blue-tint {
+      background-color: #eff6ff;
+      border-color: #dbeafe;
+    }
+
+    .check-list {
+      margin: 1.5rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex-grow: 1;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    /* Training 3-Column Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .course-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .course-card:hover {
+      box-shadow: var(--shadow-xl);
+    }
+
+    .course-header {
+      background-color: var(--slate-900);
+      color: var(--white);
+      padding: 1.75rem;
+    }
+
+    .course-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .course-duration {
+      color: #60a5fa;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .course-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .meta-label {
+      font-size: 0.725rem;
+      font-weight: 800;
+      color: var(--slate-400);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .audience-box {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-100);
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ==========================================================================
+       7. CONTACT & WHATSAPP ENQUIRY FORM
+       ========================================================================== */
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon.blue { background: #eff6ff; color: var(--primary-blue); border: 1px solid #dbeafe; }
+    .contact-icon.emerald { background: #ecfdf5; color: var(--emerald); border: 1px solid #a7f3d0; }
+    .contact-icon.slate { background: var(--slate-100); color: var(--slate-700); border: 1px solid var(--slate-200); }
+
+    .support-box {
+      background-color: var(--slate-900);
+      color: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-card {
+      background: var(--white);
+      padding: 2.25rem;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--slate-100);
+    }
+
+    .form-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .wa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background-color: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 0.35rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      font-size: 0.925rem;
+      font-family: inherit;
+      color: var(--slate-900);
+      background-color: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    /* ==========================================================================
+       8. FOOTER & FLOATING WHATSAPP
+       ========================================================================== */
+    .footer {
+      background-color: var(--slate-900);
+      color: #cbd5e1;
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .footer h4 {
+      color: var(--white);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.8125rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .footer button:hover,
+    .footer a:hover {
+      color: #60a5fa;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--slate-800);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+      }
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background-color: var(--emerald);
+      color: var(--white);
+      padding: 0.85rem 1.15rem;
+      border-radius: 9999px;
+      box-shadow: 0 15px 30px rgba(5, 150, 105, 0.35);
+      font-weight: 700;
+      font-size: 0.875rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .whatsapp-float:hover {
+      background-color: #10b981;
+      transform: scale(1.05);
+    }
+
+    .whatsapp-float-text {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .whatsapp-float-text {
+        display: inline-block;
+      }
+    }
+
+    .pulse-dot {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      background-color: var(--white);
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER / NAVBAR (LOGO PALING ATAS KIRI)
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <!-- Top-Left Brand Logo -->
+      <div class="brand-link" onclick="navigate('home')">
+        <svg class="brand-logo" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NURSI ISO CONSULTANCY">
+          <defs>
+            <linearGradient id="sGrad" x1="150" y1="20" x2="300" y2="140" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#093878" />
+              <stop offset="55%" stop-color="#0F6B9B" />
+              <stop offset="100%" stop-color="#149EB8" />
+            </linearGradient>
+          </defs>
+          <!-- Left Navy Blue N-Peak -->
+          <path d="M 10 155 L 78 28 C 86 14 98 10 115 10 C 132 10 142 18 148 34 L 160 64 L 138 112 L 114 55 L 62 145 L 10 155 Z" fill="#08306B" />
+          <!-- Center Cyan Interlocking V/N Ribbon -->
+          <path d="M 96 102 L 114 70 L 142 132 C 146 140 154 140 158 131 L 180 82 L 186 96 L 168 136 C 158 158 130 158 118 136 L 96 102 Z" fill="#119CB8" />
+          <path d="M 142 114 L 176 28 C 181 16 190 12 204 12 L 224 12 C 212 18 206 26 200 39 L 164 122 C 159 132 145 132 142 120 Z" fill="#119CB8" />
+          <!-- Right Gradient S -->
+          <path d="M 310 12 L 245 12 C 210 12 192 32 192 58 C 192 84 212 96 244 104 C 266 110 274 115 274 124 C 274 134 264 138 244 138 L 182 138 L 166 155 L 248 155 C 288 155 308 136 308 110 C 308 84 288 72 252 64 C 230 59 224 54 224 45 C 224 36 234 32 252 32 L 288 32 C 298 32 304 24 310 12 Z" fill="url(#sGrad)" />
+          <!-- Main Brand Title: NURSI -->
+          <text x="160" y="218" text-anchor="middle" fill="#08306B" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="64" letter-spacing="12">NURSI</text>
+          <!-- Subtitle: ISO CONSULTANCY -->
+          <text x="160" y="248" text-anchor="middle" fill="#119CB8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="700" font-size="16" letter-spacing="7.5">ISO CONSULTANCY</text>
+        </svg>
+
+        <div class="brand-text">
+          <span class="brand-title">NURSI CONSULTANCY</span>
+          <span class="brand-reg">Nursi Enterprise (SA0605744-W)</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-nav="home" onclick="navigate('home')">Home</button>
+        <button class="nav-btn" data-nav="about" onclick="navigate('about')">About Us</button>
+        <button class="nav-btn" data-nav="services" onclick="navigate('services')">Consultancy</button>
+        <button class="nav-btn" data-nav="training" onclick="navigate('training')">Training</button>
+        <button class="nav-btn" data-nav="contact" onclick="navigate('contact')">Contact</button>
+      </nav>
+
+      <!-- Desktop CTA Buttons -->
+      <div class="nav-actions">
+        <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" class="btn btn-emerald btn-sm">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>WhatsApp Us</span>
+        </a>
+        <button onclick="navigate('contact')" class="btn btn-dark btn-sm">Get Consultation</button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">
+        <svg id="menu-icon-open" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="menu-icon-close" style="display:none;" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+      <button class="nav-btn" onclick="navigate('home')">Home</button>
+      <button class="nav-btn" onclick="navigate('about')">About Us</button>
+      <button class="nav-btn" onclick="navigate('services')">Consultancy</button>
+      <button class="nav-btn" onclick="navigate('training')">Training</button>
+      <button class="nav-btn" onclick="navigate('contact')">Contact</button>
+      <div class="mobile-drawer-actions">
+        <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" class="btn btn-emerald btn-full">
+          WhatsApp Chat (+60 11-3123 9855)
+        </a>
+        <button onclick="navigate('contact')" class="btn btn-dark btn-full">Get Consultation</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       PAGE 1: HOME
+       ======================================================================== -->
+  <main id="page-home" class="page-view active">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-blob"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-pill">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            ISO CONSULTANCY &amp; TRAINING MALAYSIA
+          </div>
+          <h1 class="hero-title">Pass Your ISO Audits <span>With Confidence.</span></h1>
+          <p class="hero-lead">Stop fearing the ISO auditor — we prepare you step-by-step, so you're always prepared for certification audits.</p>
+          <p class="hero-desc">We guide organizations across Malaysia toward international standards compliance, operational efficiency, and sustainable growth through tailor-made consultancy and practical training.</p>
+          
+          <div class="hero-btns">
+            <button onclick="navigate('contact')" class="btn btn-dark btn-lg">
+              Book Free Consultation
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" class="btn btn-emerald btn-lg">
+              WhatsApp Now
+            </a>
+          </div>
+
+          <div class="hero-features">
+            <div class="hero-feature-item">
+              <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>100% Certification Support</span>
+            </div>
+            <div class="hero-feature-item">
+              <svg width="18" height="18" fill="none" stroke="#2563eb" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Practical Implementation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1454165833767-027ffea9e778?auto=format&fit=crop&q=80&w=800" alt="ISO Audit Preparation" />
+          <div class="hero-floating-card">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.4rem;">
+              <div style="padding:0.5rem; background:#dcfce7; color:#16a34a; border-radius:0.5rem;">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+              </div>
+              <strong style="font-size:0.95rem;">Zero Stress Assurance</strong>
+            </div>
+            <p style="font-size:0.78rem; color:#64748b;">Our structured implementation ensures full compliance before auditors arrive.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialized Industries -->
+    <section class="section bg-white">
+      <div class="container">
+        <div class="section-header">
+          <h2>Specialized Industry Expertise</h2>
+          <p>Tailored ISO management systems built for high-demand sectors across Malaysia.</p>
+        </div>
+        <div class="grid-4">
+          <div class="industry-card">
+            <div class="icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6h0"/><path d="M14 6h0a6 6 0 0 1 6 6v3"/></svg>
+            </div>
+            <h3>Manufacturing</h3>
+          </div>
+          <div class="industry-card">
+            <div class="icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <h3>Public Cleaning</h3>
+          </div>
+          <div class="industry-card">
+            <div class="icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Security Services</h3>
+          </div>
+          <div class="industry-card">
+            <div class="icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+            </div>
+            <h3>Construction</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Core ISO Standards -->
+    <section class="section bg-slate">
+      <div class="container">
+        <div class="standards-top">
+          <div>
+            <h2 style="font-size:2rem; font-weight:800; margin-bottom:0.5rem;">Our Core ISO Standards</h2>
+            <p style="color:#475569;">Comprehensive consultancy and training for globally recognized certifications.</p>
+          </div>
+          <button onclick="navigate('services')" style="color:#1d4ed8; font-weight:700; display:inline-flex; align-items:center; gap:0.25rem;">
+            View All Services &rarr;
+          </button>
+        </div>
+
+        <div class="standards-grid">
+          <div class="standard-card">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            <h4>ISO 9001:2026</h4>
+            <p>Quality Management System (QMS)</p>
+          </div>
+
+          <div class="standard-card">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <h4>ISO 14001:2026</h4>
+            <p>Environmental Management System (EMS)</p>
+          </div>
+
+          <div class="standard-card">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <h4>ISO 45001:2018</h4>
+            <p>Occupational Health &amp; Safety Management System (OHSMS)</p>
+          </div>
+
+          <div class="standard-card">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            <h4>ISO 37001:2025</h4>
+            <p>Anti Bribery Management System (ABMS)</p>
+          </div>
+
+          <div class="standard-card">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <h4>IMS Frameworks</h4>
+            <p>Integrated Management System (IMS)</p>
+          </div>
+        </div>
+
+        <!-- Flexible Engagements Banner -->
+        <div class="promo-banner">
+          <div style="max-width:42rem;">
+            <span class="promo-tag">Flexible Engagements</span>
+            <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.5rem;">Looking for Consultancy or Training Only?</h3>
+            <p style="color:#dbeafe; font-size:0.925rem;">Whether you need full step-by-step implementation consultancy or standalone practical team training, we customize our packages to fit your exact operational requirements.</p>
+          </div>
+          <div class="promo-actions">
+            <button onclick="navigate('services')" class="btn btn-white btn-sm">Consultancy</button>
+            <button onclick="navigate('training')" class="btn btn-emerald btn-sm">Training Courses</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Pass Your ISO Audit?</h2>
+          <p>Get in touch with us for a free initial consultation and system roadmap tailored to your company.</p>
+          <div class="cta-buttons">
+            <button onclick="navigate('contact')" class="btn btn-blue btn-lg">Request Free Consultation</button>
+            <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" class="btn btn-emerald btn-lg">Message on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 2: ABOUT US
+       ======================================================================== -->
+  <main id="page-about" class="page-view bg-white">
+    <div class="page-banner">
+      <div class="container">
+        <div class="badge-pill" style="margin-bottom:0.75rem;">Nursi Enterprise (SA0605744-W)</div>
+        <h1>About Us</h1>
+        <p>Practical ISO solutions for modern Malaysian businesses</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <h2 style="font-size:2rem; font-weight:800; margin-bottom:1.25rem;">Practical Systems, Real Operational Value</h2>
+          <p style="color:#475569; margin-bottom:1.25rem;">
+            Operated by <strong style="color:#0f172a;">Nursi Enterprise (SA0605744-W)</strong>, we focus on creating lean, efficient ISO management systems that enhance operational workflow rather than slowing your workforce down with unnecessary paperwork.
+          </p>
+          <p style="color:#475569;">
+            Our approach blends deep regulatory knowledge with practical industry experience across manufacturing, construction, cleaning services, and security sectors.
+          </p>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div style="font-size:1.45rem; font-weight:900;">Step-by-Step</div>
+              <div style="font-size:0.875rem; color:#64748b;">Implementation Roadmap</div>
+            </div>
+            <div class="stat-item emerald">
+              <div style="font-size:1.45rem; font-weight:900;">Tailor-Made</div>
+              <div style="font-size:0.875rem; color:#64748b;">SOPs &amp; Documentation</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=800" alt="Our Consultancy Team" style="border-radius:1rem; box-shadow:var(--shadow-xl);" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 3: CONSULTANCY SERVICES
+       ======================================================================== -->
+  <main id="page-services" class="page-view bg-white">
+    <div class="page-banner">
+      <div class="container">
+        <h1>Our Consultancy</h1>
+        <p>Full-scope guidance from gap analysis to audit readiness.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items:stretch;">
+        <div class="service-panel">
+          <div class="icon-box">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          </div>
+          <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.75rem;">ISO Consultancy &amp; Setup</h3>
+          <p style="color:#475569; font-size:0.925rem;">End-to-end support where we build and align your management systems to international standards.</p>
+          <ul class="check-list">
+            <li>&#10003; ISO 9001:2026 Quality Management System (QMS)</li>
+            <li>&#10003; ISO 14001:2026 Environmental Management System (EMS)</li>
+            <li>&#10003; ISO 45001:2018 Occupational Health &amp; Safety Management System (OHSMS)</li>
+            <li>&#10003; ISO 37001:2025 Anti Bribery Management System (ABMS)</li>
+            <li>&#10003; Integrated Management System (IMS)</li>
+          </ul>
+          <button onclick="navigate('contact')" class="btn btn-dark btn-full">Get Consultancy Quote</button>
+        </div>
+
+        <div class="service-panel blue-tint">
+          <div class="icon-box">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 style="font-size:1.5rem; font-weight:800; margin-bottom:0.75rem;">Implementation &amp; Support</h3>
+          <p style="color:#475569; font-size:0.925rem;">Active preparation and documentation review to ensure your team is 100% prepared for external audits.</p>
+          <ul class="check-list">
+            <li>&#10003; Gap Analysis &amp; System Diagnostic</li>
+            <li>&#10003; Process Mapping &amp; Standard Operating Procedures</li>
+            <li>&#10003; Pre-Certification Mock Audits</li>
+            <li>&#10003; Corrective Action &amp; NCR Support</li>
+          </ul>
+          <button onclick="navigate('contact')" class="btn btn-blue btn-full">Enquire Support</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 4: TRAINING
+       ======================================================================== -->
+  <main id="page-training" class="page-view bg-white">
+    <div class="page-banner">
+      <div class="container">
+        <h1>ISO Training Courses</h1>
+        <p>Practical training designed for management teams, internal auditors, and staff.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-3">
+        <!-- Course 1 -->
+        <div class="course-card">
+          <div class="course-header">
+            <h3>ISO Awareness &amp; Understanding</h3>
+            <div class="course-duration">1 Day Course</div>
+          </div>
+          <div class="course-body">
+            <div>
+              <div class="meta-label">Target Audience</div>
+              <div class="audience-box">All Department Staff &amp; New Hires</div>
+              <div class="meta-label">Key Coverage</div>
+              <ul class="check-list" style="margin-top:0.5rem;">
+                <li>&#10003; Introduction to ISO Standards</li>
+                <li>&#10003; Key Clauses Overview</li>
+                <li>&#10003; Individual Roles in Compliance</li>
+              </ul>
+            </div>
+            <button onclick="navigate('contact')" class="btn btn-outline-dark btn-full">Book Course</button>
+          </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="course-card">
+          <div class="course-header">
+            <h3>Implementation &amp; Documentation</h3>
+            <div class="course-duration">1 Day Workshop</div>
+          </div>
+          <div class="course-body">
+            <div>
+              <div class="meta-label">Target Audience</div>
+              <div class="audience-box">ISO Committee, QA Executives &amp; HODs</div>
+              <div class="meta-label">Key Coverage</div>
+              <ul class="check-list" style="margin-top:0.5rem;">
+                <li>&#10003; Develop effective Standard Operating Procedure (SOP)</li>
+                <li>&#10003; Set measurable KPIs and objectives</li>
+                <li>&#10003; Conduct risk assessment</li>
+              </ul>
+            </div>
+            <button onclick="navigate('contact')" class="btn btn-outline-dark btn-full">Book Course</button>
+          </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="course-card">
+          <div class="course-header">
+            <h3>Internal Auditor Training</h3>
+            <div class="course-duration">1 Day Course</div>
+          </div>
+          <div class="course-body">
+            <div>
+              <div class="meta-label">Target Audience</div>
+              <div class="audience-box">Designated Internal Audit Team</div>
+              <div class="meta-label">Key Coverage</div>
+              <ul class="check-list" style="margin-top:0.5rem;">
+                <li>&#10003; Audit Planning &amp; Checklists</li>
+                <li>&#10003; Interviewing &amp; Evidence Gathering</li>
+                <li>&#10003; Writing Non-Conformity Reports (NCR)</li>
+                <li>&#10003; Post-Audit Corrective Actions</li>
+              </ul>
+            </div>
+            <button onclick="navigate('contact')" class="btn btn-outline-dark btn-full">Book Course</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PAGE 5: CONTACT & WHATSAPP ENQUIRY (+60 11-3123 9855)
+       ======================================================================== -->
+  <main id="page-contact" class="page-view bg-white">
+    <div class="page-banner">
+      <div class="container">
+        <h1>Contact Us</h1>
+        <p>Let's discuss how we can help your business achieve ISO compliance.</p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container grid-2">
+        <!-- Left Info -->
+        <div>
+          <h2 style="font-size:2rem; font-weight:800; margin-bottom:0.75rem;">Get In Touch</h2>
+          <p style="color:#475569;">Have questions about certification schedules, gap assessments, or training modules? Send us a message or contact us directly via WhatsApp.</p>
+
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="contact-icon blue">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;">Email Address</div>
+                <a href="mailto:consultant.nursi@gmail.com" style="color:#334155; font-weight:500;">consultant.nursi@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon emerald">
+                <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;">WhatsApp / Direct Line</div>
+                <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" style="color:#047857; font-weight:700;">+60 11-3123 9855</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon slate">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;">Business Registration</div>
+                <div style="color:#334155; font-weight:500;">Nursi Enterprise (SA0605744-W)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="support-box">
+            <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:0.5rem;">Fast WhatsApp Support</h3>
+            <p style="color:#cbd5e1; font-size:0.875rem; margin-bottom:1.25rem;">Need quick advice or standard pricing? Speak directly with our team on WhatsApp for an immediate response.</p>
+            <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" class="btn btn-emerald btn-sm">
+              Start WhatsApp Chat
+            </a>
+          </div>
+        </div>
+
+        <!-- Right WhatsApp Enquiry Form -->
+        <div class="form-card">
+          <div class="form-card-header">
+            <h3 style="font-size:1.5rem; font-weight:800;">WhatsApp Enquiry</h3>
+            <span class="wa-pill">+60 11-3123 9855</span>
+          </div>
+
+          <form onsubmit="submitWhatsAppEnquiry(event)">
+            <div class="form-group">
+              <label class="form-label" for="wa-name">Full Name</label>
+              <input type="text" id="wa-name" class="form-control" required placeholder="e.g. Ahmad Razak" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-company">Company Name</label>
+              <input type="text" id="wa-company" class="form-control" required placeholder="e.g. Nursi Enterprise Sdn Bhd" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-email">Work Email Address</label>
+              <input type="email" id="wa-email" class="form-control" required placeholder="name@company.com" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-standard">Interested ISO Standard / Service</label>
+              <select id="wa-standard" class="form-control">
+                <option value="ISO 9001:2026 Quality Management System (QMS)">ISO 9001:2026 Quality Management System (QMS)</option>
+                <option value="ISO 14001:2026 Environmental Management System (EMS)">ISO 14001:2026 Environmental Management System (EMS)</option>
+                <option value="ISO 45001:2018 Occupational Health & Safety Management System (OHSMS)">ISO 45001:2018 Occupational Health &amp; Safety Management System (OHSMS)</option>
+                <option value="ISO 37001:2025 Anti Bribery Management System (ABMS)">ISO 37001:2025 Anti Bribery Management System (ABMS)</option>
+                <option value="Integrated Management System (IMS)">Integrated Management System (IMS)</option>
+                <option value="Training">Training</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wa-message">Message / Requirements</label>
+              <textarea id="wa-message" rows="4" class="form-control" required placeholder="Please let us know your current situation, certification timeline, or target scope..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-emerald btn-full">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+              <span>Send via WhatsApp (+60 11-3123 9855)</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="margin-bottom:1.5rem;">
+            <strong style="color:#ffffff; font-size:1rem; display:block; margin-bottom:0.2rem;">NURSI CONSULTANCY</strong>
+            <span style="color:#60a5fa; font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase;">Nursi Enterprise (SA0605744-W)</span>
+          </div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><button onclick="navigate('about')">About Our Firm</button></li>
+            <li><button onclick="navigate('services')">ISO Consultancy</button></li>
+            <li><button onclick="navigate('training')">Training Programs</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>ISO Standards</h4>
+          <ul>
+            <li>ISO 9001:2026 Quality Management System (QMS)</li>
+            <li>ISO 14001:2026 Environmental Management System (EMS)</li>
+            <li>ISO 45001:2018 Occupational Health &amp; Safety Management System (OHSMS)</li>
+            <li>ISO 37001:2025 Anti Bribery Management System (ABMS)</li>
+            <li>Integrated Management System (IMS)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <ul>
+            <li>consultant.nursi@gmail.com</li>
+            <li style="color:#ffffff; font-weight:700;">+60 11-3123 9855</li>
+            <li style="color:#94a3b8; font-size:0.8rem; padding-top:0.5rem; border-top:1px solid #1e293b;">Reg Entity: Nursi Enterprise (SA0605744-W)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Nursi Enterprise (SA0605744-W). All Rights Reserved.</p>
+        <div style="display:flex; gap:1.5rem;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/601131239855" target="_blank" rel="noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <div style="position:relative; display:flex; align-items:center;">
+      <svg width="26" height="26" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.572-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      <span class="pulse-dot"></span>
+    </div>
+    <span class="whatsapp-float-text">Chat on WhatsApp</span>
+  </a>
+
+  <!-- ========================================================================
+       MINIMAL SCRIPT FOR MULTI-PAGE SWITCHING & WHATSAPP REDIRECT
+       ======================================================================== -->
+  <script>
+    function navigate(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      // Show target page
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      // Update active nav link
+      document.querySelectorAll('.nav-menu .nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === pageId);
+      });
+
+      // Close mobile menu if open
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer.classList.contains('open')) {
+        toggleMobileMenu();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const isOpen = drawer.classList.toggle('open');
+      openIcon.style.display = isOpen ? 'none' : 'block';
+      closeIcon.style.display = isOpen ? 'block' : 'none';
+    }
+
+    function submitWhatsAppEnquiry(event) {
+      event.preventDefault();
+      const name = document.getElementById('wa-name').value;
+      const company = document.getElementById('wa-company').value;
+      const email = document.getElementById('wa-email').value;
+      const standard = document.getElementById('wa-standard').value;
+      const message = document.getElementById('wa-message').value;
+
+      const text = `Salam NURSI CONSULTANCY,\n\nSaya ingin membuat pertanyaan mengenai perkhidmatan ISO:\n\n*Nama:* ${name}\n*Syarikat:* ${company}\n*Email:* ${email}\n*Standard / Perkhidmatan:* ${standard}\n*Mesej / Keperluan:*\n${message}`;
+      const url = `https://wa.me/601131239855?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>
